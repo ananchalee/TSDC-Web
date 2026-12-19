@@ -2125,12 +2125,27 @@ export class AuditCheckComponent implements OnInit {
     //console.log(this.input);
 
 
-    var TableCheck = this.input.TABLE_CHECK.substring(1, 3) % 2
+    // var TableCheck = this.input.TABLE_CHECK.substring(1, 3) % 2
 
-    if (TableCheck == 1) {
+    // if (TableCheck == 1) {
+    //   audio.src = "http://10.26.1.21/TSDC/assets/audio/ok.mp3";
+    // } else if (TableCheck == 0) {
+    //   audio.src = "http://10.26.1.21/TSDC/assets/audio/OK3.mp3";
+    // }
+
+    var raw = String(this.input.TABLE_CHECK || "").trim();
+    var match = raw.match(/\d+/);          // ดึงกลุ่มตัวเลขชุดแรก เช่น P22→"22", PE01→"01", PE44→"44"
+
+    if (match) {
+      var TableCheck = parseInt(match[0], 10) % 2;
+
+      if (TableCheck === 1) {
+        audio.src = "http://10.26.1.21/TSDC/assets/audio/ok.mp3";    
+      } else {
+        audio.src = "http://10.26.1.21/TSDC/assets/audio/OK3.mp3";   
+      }
+    } else {
       audio.src = "http://10.26.1.21/TSDC/assets/audio/ok.mp3";
-    } else if (TableCheck == 0) {
-      audio.src = "http://10.26.1.21/TSDC/assets/audio/OK3.mp3";
     }
 
     audio.load();

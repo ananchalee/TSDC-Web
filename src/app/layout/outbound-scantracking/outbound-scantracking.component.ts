@@ -303,6 +303,7 @@ export class OutboundScantrackingComponent implements OnInit {
         icon: 'warning', title: 'กรุณาระบุ Pallet หรือ Tracking'
         , showConfirmButton: false, timer: 2000
       });
+      this.playAudioError();
       return;
     }
     this.report_isLoading = true;
@@ -330,8 +331,12 @@ export class OutboundScantrackingComponent implements OnInit {
           added++;
         }
         this.syncReportAllChecked();
+
         if (added === 0 && dup > 0) {
           Swal.fire({ icon: 'info', title: 'รายการนี้อยู่ในลิสต์แล้ว', showConfirmButton: false, timer: 1800 });
+          this.playAudioError();
+        } else {
+          this.playAudioOK();
         }
       }
     });
